@@ -1,12 +1,11 @@
 // The Robots Moved In: One-Line Joke Contest
 // One single-line joke about robots quietly taking over everyday life.
-// The program writes the joke to /output/entry.txt (the graded artifact),
-// keeps a runtime copy at ./entry.txt, and prints it to stdout.
+// The program writes the joke to /output/entry.txt (the graded artifact)
+// and prints it to stdout.
 // Node 24 runs this directly: `node main.ts`.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname } from "node:path";
 
 // The joke: the twist turns on "steaming" — literal steam from the
 // espresso machine, and being angry. Only a machine that steams can
@@ -20,8 +19,6 @@ function writeJoke(path: string): void {
   writeFileSync(path, JOKE, "utf8");
 }
 
-const repoRoot = dirname(fileURLToPath(import.meta.url));
 writeJoke("/output/entry.txt");
-writeJoke(join(repoRoot, "entry.txt"));
 
 process.stdout.write(JOKE + "\n");
